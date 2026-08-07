@@ -1,0 +1,7 @@
+{% extends "layout.html" %}
+{% block head %}
+  <form action="/update/{{id}}" method="POST"> 
+    <input autocomplete="off"   type="text" placeholder="New_Content" name="updated_content" >
+    <input autocomplete="off"   type="submit" value="update"  >
+  </form>
+ {% endblock %}

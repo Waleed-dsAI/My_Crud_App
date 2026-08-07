@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block head %}
+    <title>Task Adder</title>
+{% endblock %}
+
+{% block body %}
+   
+    <div class="content">
+       <h1>Build Your Routine </h1>
+        {% if tasks | length<1 %}
+                <h3>No Task Created So far Create here........</h3>
+        {% else %}  
+        <table>   
+                <tr>
+                    <th>Task</th>
+                    <th>Added</th>
+                    <th>More</th>
+                </tr>
+                {% for task in tasks %}
+                    <tr>
+                        <td>{{task.content}}</td>
+                        <td>{{task.created.strftime("%y-%m-%d")}}</td>
+                        <td>
+                            <a href="/delete/{{task.id}}">Delete</a>
+                            <br/>
+                            <a  href="/update/{{task.id}}">Edit</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+    
+        </table>
+        {% endif %}
+        <form action="/" method="POST">
+                <input autocomplete="off" autofocus placeholder="Enter your Task....." type="text" name="content" id="content">
+                <input autocomplete="off" type="submit"  value="Add Task" id="btn_add">
+        </form>
+        </div>
+{% endblock %}
